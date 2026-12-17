@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI를 활용한 교육 데이터 분석 · 교사 특강 자료실</title>
+<meta name="description" content="초·중·고 교사 대상 AI를 활용한 교육 데이터 분석 특강 자료: 슬라이드, 실습 데이터, 프롬프트 모음, 미니 프로젝트 캔버스">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root { --navy:#1B2A41; --teal:#1F7A8C; --teal-l:#E6EEF0; --orange:#A8561A; --orange-l:#FBF1E7; --paper:#F7F5EF; --card:#FFFFFC; --line:#D7DEE4; --text:#2C3A4A; --muted:#5B6776; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color:var(--text); background:var(--paper); line-height:1.65; font-size:17px; }
+a { color:var(--teal); }
+.wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+header.hero { background:var(--navy); color:#F7F5EF; padding:64px 0 56px; }
+.eyebrow { font-size:14px; font-weight:700; letter-spacing:2px; color:#8FD3DE; margin:0 0 12px; }
+h1 { font-size:clamp(32px, 5vw, 52px); line-height:1.2; margin:0 0 16px; font-weight:900; letter-spacing:-0.5px; }
+.hero p.lead { color:#C9D6DF; font-size:18px; max-width:720px; margin:0 0 24px; }
+.meta { display:flex; flex-wrap:wrap; gap:8px 24px; color:#C9D6DF; font-size:15px; margin-bottom:28px; }
+.meta b { color:#F7F5EF; font-weight:500; }
+.btn { display:inline-flex; align-items:center; gap:8px; background:var(--teal); color:#fff; text-decoration:none; font-weight:700; padding:12px 22px; border-radius:10px; border:0; font-size:16px; cursor:pointer; font-family:inherit; }
+.btn:hover { background:#17687A; }
+.btn.ghost { background:transparent; border:2px solid #8FD3DE; color:#E9F1F4; }
+.btn.small { padding:7px 14px; font-size:14px; border-radius:8px; }
+.btn-row { display:flex; flex-wrap:wrap; gap:12px; }
+nav.toc { position:sticky; top:0; z-index:5; background:rgba(247,245,239,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(6px); }
+nav.toc .wrap { display:flex; gap:4px; overflow-x:auto; white-space:nowrap; }
+nav.toc a { text-decoration:none; color:var(--navy); font-weight:500; font-size:15px; padding:14px 12px; }
+nav.toc a:hover { color:var(--teal); }
+section { padding:56px 0 8px; }
+h2 { font-size:28px; margin:0 0 8px; color:var(--navy); font-weight:900; }
+.sec-desc { color:var(--muted); margin:0 0 24px; }
+.grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:10px; }
+.card h3 { margin:0; font-size:19px; color:var(--navy); }
+.card p { margin:0; color:var(--muted); font-size:15px; }
+.card .spacer { flex:1; }
+.tag { display:inline-block; font-size:13px; font-weight:700; color:var(--teal); background:var(--teal-l); border-radius:999px; padding:2px 10px; align-self:flex-start; }
+.tag.o { color:var(--orange); background:var(--orange-l); }
+.size { font-size:13px; color:var(--muted); }
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:15px; }
+th { background:var(--navy); color:#F7F5EF; text-align:left; padding:10px 14px; font-weight:700; }
+td { padding:10px 14px; border-top:1px solid var(--line); vertical-align:middle; }
+td.n { text-align:right; white-space:nowrap; }
+.table-scroll { overflow-x:auto; }
+.note { background:var(--orange-l); border:1px solid #E9C9A8; border-radius:12px; padding:14px 18px; font-size:15px; margin-top:16px; }
+.note b { color:var(--orange); }
+.timeline { display:grid; gap:12px; }
+.step { display:grid; grid-template-columns:88px 1fr; gap:16px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 20px; align-items:start; }
+.step .min { font-weight:900; color:var(--teal); font-size:20px; }
+.step h3 { margin:0 0 2px; font-size:17px; color:var(--navy); }
+.step p { margin:0; color:var(--muted); font-size:15px; }
+.prompt { background:var(--navy); color:#E9F1F4; border-radius:12px; padding:16px 18px; position:relative; }
+.prompt .label { color:#8FD3DE; font-weight:700; font-size:14px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.prompt pre { margin:0; white-space:pre-wrap; word-break:keep-all; font-family:inherit; font-size:15px; line-height:1.65; }
+.prompt .copy { background:#2E4262; color:#E9F1F4; border:0; border-radius:6px; padding:4px 12px; font-size:13px; cursor:pointer; font-family:inherit; }
+.prompt .copy.done { background:var(--teal); }
+.prompt .answer { margin-top:10px; padding-top:10px; border-top:1px solid #3A5070; color:#BFE3E9; font-size:14px; }
+details { background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:12px; }
+details summary { cursor:pointer; padding:16px 20px; font-weight:700; color:var(--navy); font-size:17px; }
+details .inner { padding:0 20px 20px; display:grid; gap:12px; }
+.proj h3 { font-size:20px; }
+.proj ol { margin:0; padding-left:20px; color:var(--muted); font-size:15px; }
+.check { display:grid; gap:8px; counter-reset:c; margin:0; padding:0; list-style:none; }
+.check li { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px 10px 48px; position:relative; font-size:15px; }
+.check li::before { counter-increment:c; content:counter(c); position:absolute; left:14px; top:9px; width:24px; height:24px; border-radius:50%; background:var(--teal); color:#fff; font-size:13px; font-weight:700; display:grid; place-items:center; }
+footer { margin-top:64px; background:var(--navy); color:#C9D6DF; padding:36px 0; font-size:14px; }
+footer b { color:#F7F5EF; }
+@media (max-width:600px) { body { font-size:16px; } .step { grid-template-columns:1fr; gap:4px; } header.hero { padding:44px 0 40px; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">초·중·고 교사 연수 · 이론 60분 + 실습 60분</p>
+    <h1>AI를 활용한<br>교육 데이터 분석</h1>
+    <p class="lead">성적·설문·출결·학습활동 데이터를 AI로 정리하고 읽어 내서, 학생 맞춤 피드백과 수업 개선으로 잇는 방법. 강의 슬라이드, 실습 데이터, 프롬프트 모음을 여기서 내려받으세요.</p>
+    <div class="meta">
+      <span>강사 <b>[강사명 · 소속]</b></span>
+      <span>일시 <b>[연수 일자]</b></span>
+      <span>문의 <b>[강사 연락처]</b></span>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="files/AI_data_analysis_all.zip" download="AI교육데이터분석_특강자료.zip">전체 자료 한 번에 받기 (ZIP)</a>
+      <a class="btn ghost" href="files/AI_data_analysis_slides.pdf" target="_blank" rel="noopener">슬라이드 바로 보기 (PDF)</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="페이지 목차">
+  <div class="wrap">
+    <a href="#materials">강의 자료</a>
+    <a href="#data">실습 데이터</a>
+    <a href="#schedule">실습 순서</a>
+    <a href="#prompts">프롬프트</a>
+    <a href="#projects">미니 프로젝트</a>
+    <a href="#ethics">유의사항</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="materials">
+  <h2>강의 자료</h2>
+  <p class="sec-desc">연수 중에는 슬라이드를, 연수 뒤에는 프롬프트 모음과 캔버스를 곁에 두고 쓰시면 됩니다.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">PDF · 28쪽</span>
+      <h3>특강 슬라이드</h3>
+      <p>8개 성취기준별 사례 연구, 실습 1~3, 학교급별 미니 프로젝트 3가지</p>
+      <div class="spacer"></div>
+      <span class="size">약 0.9MB</span>
+      <a class="btn small" href="files/AI_data_analysis_slides.pdf" download="특강슬라이드_AI교육데이터분석.pdf">내려받기</a>
+    </div>
+    <div class="card">
+      <span class="tag">TXT</span>
+      <h3>프롬프트 모음</h3>
+      <p>사례·실습에 쓴 프롬프트 전체와 정답 숫자, 검토 체크리스트. 복사해서 바로 쓰세요.</p>
+      <div class="spacer"></div>
+      <span class="size">약 5KB</span>
+      <a class="btn small" href="files/prompts.txt" download="프롬프트모음.txt">내려받기</a>
+    </div>
+    <div class="card">
+      <span class="tag">PDF · A4 1쪽</span>
+      <h3>미니 프로젝트 6단계 캔버스</h3>
+      <p>질문 → 데이터 → 프롬프트 → 검증 → 해석·실행 → 윤리·공유. 출력해서 학습지로 쓰세요.</p>
+      <div class="spacer"></div>
+      <span class="size">약 0.2MB</span>
+      <a class="btn small" href="files/project_canvas.pdf" download="미니프로젝트_6단계캔버스.pdf">내려받기</a>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <h2>실습 데이터</h2>
+  <p class="sec-desc">모두 연수용으로 만든 <b>가상의 가명 데이터</b>입니다. 실제 학생 정보는 들어 있지 않습니다.</p>
+  <div class="card" style="margin-bottom:16px;">
+    <span class="tag">권장 · XLSX</span>
+    <h3>실습 데이터 모음 (엑셀 한 파일, 시트 5개)</h3>
+    <p>실습 1·2와 미니 프로젝트 A·C 데이터, 문항 정보가 시트별로 들어 있습니다.</p>
+    <a class="btn small" style="align-self:flex-start;" href="files/data/practice_data_all.xlsx" download="AI데이터분석_실습데이터_모음.xlsx">엑셀 파일 내려받기</a>
+  </div>
+  <div class="table-scroll">
+  <table>
+    <tr><th>파일 (CSV)</th><th>쓰는 곳</th><th class="n">행</th><th></th></tr>
+    <tr><td>중2 수학 ‘일차함수’ 단원평가 원본</td><td>실습 1·2 · 오류가 일부러 들어 있음</td><td class="n">86</td><td class="n"><a href="files/data/lab1_math_raw.csv" download="실습1_중2수학_일차함수_원본.csv">받기</a></td></tr>
+    <tr><td>고1 수업 성찰 설문 (자유응답)</td><td>실습 3</td><td class="n">60</td><td class="n"><a href="files/data/lab2_survey.csv" download="실습2_고1_수업성찰설문.csv">받기</a></td></tr>
+    <tr><td>초4 기초학력 진단</td><td>미니 프로젝트 A</td><td class="n">25</td><td class="n"><a href="files/data/projectA_elem_diagnosis.csv" download="프로젝트A_초4_기초학력진단.csv">받기</a></td></tr>
+    <tr><td>고2 학기별 성적 추이</td><td>미니 프로젝트 C</td><td class="n">30</td><td class="n"><a href="files/data/projectC_high_trend.csv" download="프로젝트C_고2_학기추이.csv">받기</a></td></tr>
+    <tr><td>실습 1 정제 완료본</td><td>실습 1이 끝난 뒤 확인용 · 실습 2 시작용</td><td class="n">81</td><td class="n"><a href="files/data/lab1_answer_cleaned.csv" download="정답_실습1_정제완료.csv">받기</a></td></tr>
+  </table>
+  </div>
+  <p class="note"><b>CSV를 엑셀로 바로 열지 마세요.</b> 엑셀이 일부 값을 날짜나 숫자로 바꿀 수 있습니다. CSV는 AI 도구에 그대로 올리고, 엑셀로 보실 때는 위의 엑셀 파일(XLSX)을 쓰세요.</p>
+</section>
+
+<section id="schedule">
+  <h2>실습 순서 (60분)</h2>
+  <p class="sec-desc">2인 1조로 진행합니다. 실습마다 정답 숫자가 있어 AI 결과가 맞는지 바로 확인할 수 있습니다.</p>
+  <div class="timeline">
+    <div class="step"><div class="min">5분</div><div><h3>준비</h3><p>실습 데이터를 내려받고, 파일 첨부가 되는 AI 도구(ChatGPT · Claude · Gemini 중 하나)를 엽니다.</p></div></div>
+    <div class="step"><div class="min">15분</div><div><h3>실습 1 · 지저분한 성적 파일 정제하기</h3><p>오류 찾기 → 처리 원칙 지시 → 검증. 정답: 86행 → 81행, 학년 평균 64.3점</p></div></div>
+    <div class="step"><div class="min">15분</div><div><h3>실습 2 · 분석, 시각화, 세 문장 해석</h3><p>반별·영역별 정답률, 문항별 그래프, 지원 유형 분류, 학부모 상담용 요약</p></div></div>
+    <div class="step"><div class="min">15분</div><div><h3>실습 3 · 설문 자유응답 60개 분류</h3><p>AI가 범주 제안 → 교사가 확정 → 분류·집계 → 수업 개선안 2개</p></div></div>
+    <div class="step"><div class="min">10분</div><div><h3>공유 · 성찰 · 미니 프로젝트 안내</h3><p>조별 1분 발표: 무엇이 보였나 · 무엇을 바꿀까 · AI가 틀렸던 곳</p></div></div>
+  </div>
+</section>
+
+<section id="prompts">
+  <h2>프롬프트 모음</h2>
+  <p class="sec-desc">[복사] 버튼을 누른 뒤 AI 도구에 붙여 넣으세요. 데이터 파일을 먼저 첨부해야 합니다.</p>
+
+  <details open>
+    <summary>구체적인 프롬프트 6요소 (사례 3)</summary>
+    <div class="inner">
+      <div class="prompt"><div class="label">역할 · 목적 · 데이터 · 조건 · 출력 · 검증<button class="copy">복사</button></div><pre>[역할] 너는 중학교 수학 교사의 데이터 분석 도우미야.
+[목적] 일차함수 단원 보충·심화 그룹을 편성하려고 해.
+[데이터] 열 설명: Q1~Q3 개념, Q4~Q6 그래프, Q7~Q8 계산, Q9~Q10 활용. 1=정답.
+[조건] '결시' 학생은 제외하고, 총점은 문항 합으로 다시 계산해.
+[출력] 반별·영역별 정답률 표와 정답률이 가장 낮은 문항 3개.
+[검증] 계산에 쓴 학생 수와 제외한 학생 수를 먼저 알려줘.</pre></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>실습 1 · 정제 (lab1_math_raw.csv)</summary>
+    <div class="inner">
+      <div class="prompt"><div class="label">STEP 1 탐색<button class="copy">복사</button></div><pre>첨부 파일의 행·열 수, 열마다 데이터 유형, 학생 식별 열을 표로 알려줘.</pre></div>
+      <div class="prompt"><div class="label">STEP 2 오류 찾기<button class="copy">복사</button></div><pre>열마다 빈칸, 숫자가 아닌 값, 범위를 벗어난 값(점수 0~100, 비율 0~100, 흥미 1~5), 중복 행을 찾아 행 번호와 함께 표로 보여 줘. 아직 고치지는 마.</pre></div>
+      <div class="prompt"><div class="label">STEP 3 처리 지시<button class="copy">복사</button></div><pre>다음 원칙으로 고쳐 줘. 중복 행 삭제 / 반은 학생ID 세 번째 숫자로 다시 채우기 / '결시'는 제외 / 총점은 Q1~Q10 합×10 / 문자 섞인 숫자는 숫자만 / 100% 넘는 제출률은 빈칸. 고친 파일을 내려받게 해 줘.</pre></div>
+      <div class="prompt"><div class="label">STEP 4 검증<button class="copy">복사</button></div><pre>처음 행 수, 삭제·제외한 행 수, 최종 행 수, 반별 인원을 알려줘.</pre><div class="answer">정답 확인: 86행 → 중복 2행 삭제 → 결시 3명 제외 → 81행 (1·2·3반 26·28·27명), 학년 평균 64.3점</div></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>실습 2 · 분석 · 시각화 · 해석 (정제한 파일)</summary>
+    <div class="inner">
+      <div class="prompt"><div class="label">STEP 1 집단 비교<button class="copy">복사</button></div><pre>정제한 파일로 반별·영역별 정답률 표를 만들어 줘. 영역: Q1~3 개념, Q4~6 그래프, Q7~8 계산, Q9~10 활용.</pre></div>
+      <div class="prompt"><div class="label">STEP 2 시각화<button class="copy">복사</button></div><pre>문항별 정답률 막대그래프를 그려 줘. 세로축은 0~100, 55% 기준선을 넣고 기준 미만 문항은 다른 색으로.</pre></div>
+      <div class="prompt"><div class="label">STEP 3 유형 분류<button class="copy">복사</button></div><pre>80점 이상 심화, 50~79점 기본+강화, 50점 미만 중 과제제출률 75% 미만 집중지원, 나머지 보충으로 나누고 반별 인원을 표로.</pre></div>
+      <div class="prompt"><div class="label">STEP 4 해석<button class="copy">복사</button></div><pre>위 결과로 우리 반 학부모 상담에서 쓸 요약을 세 문장으로. 수치 근거를 넣고, 인과 단정 표현은 쓰지 마.</pre><div class="answer">정답 확인: 2반 그래프 영역 37% · 최저 문항 Q10 28% · 55% 미만 Q5·Q6·Q9·Q10 · 심화·기본·보충·집중 = 28·35·4·14명</div></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>실습 3 · 설문 자유응답 분류 (lab2_survey.csv)</summary>
+    <div class="inner">
+      <div class="prompt"><div class="label">STEP 1 범주 제안<button class="copy">복사</button></div><pre>'자유응답' 열을 읽고 비슷한 내용끼리 묶을 주제 범주 4~6개를 제안해 줘. 범주마다 대표 응답 2개도.</pre></div>
+      <div class="prompt"><div class="label">STEP 2 분류 · 집계 (교사가 범주를 확정한 뒤)<button class="copy">복사</button></div><pre>이 범주로 60개 응답을 모두 분류하고, 범주별 건수와 평균 수업만족도를 표와 막대그래프로.</pre></div>
+      <div class="prompt"><div class="label">STEP 3 개선안<button class="copy">복사</button></div><pre>건수가 많은 두 범주에서 바로 바꿀 수 있는 수업 개선안을 하나씩 제안해 줘.</pre></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>맞춤형 피드백 · 수업안 (사례 6)</summary>
+    <div class="inner">
+      <div class="prompt"><div class="label">학생별 피드백 초안<button class="copy">복사</button></div><pre>학생ID별로 강점 1개와 다음 단계 1개를 2문장으로 써 줘. 다른 학생과 비교하는 말, "부족하다" 같은 낙인 표현은 쓰지 마.</pre></div>
+      <div class="prompt"><div class="label">재지도 수업안<button class="copy">복사</button></div><pre>2반 그래프 해석 재지도용 45분 수업안을 도입·전개·정리로 써 줘. 활동 2개, 형성평가 3문항 포함.</pre></div>
+    </div>
+  </details>
+</section>
+
+<section id="projects">
+  <h2>미니 프로젝트 3가지</h2>
+  <p class="sec-desc">예시 데이터로 연습한 뒤 내 학교 데이터로 바꿔 2~3주 안에 완성합니다. 6단계 캔버스를 함께 쓰세요.</p>
+  <div class="grid">
+    <div class="card proj">
+      <span class="tag">A · 초등</span>
+      <h3>기초학력 진단으로 보충 그룹과 가정 연계</h3>
+      <ol><li>진단 결과 가명화</li><li>영역별 60점 미만 학생 목록</li><li>겹치는 영역끼리 보충 그룹 편성</li><li>학부모용 쉬운 말 안내문 초안</li><li>4주 뒤 재진단 비교</li></ol>
+      <div class="spacer"></div>
+      <a href="files/data/projectA_elem_diagnosis.csv" download="프로젝트A_초4_기초학력진단.csv">예시 데이터 받기</a>
+    </div>
+    <div class="card proj">
+      <span class="tag">B · 중학교</span>
+      <h3>오개념 문항 재지도, 사전·사후로 효과 확인</h3>
+      <ol><li>정답률 55% 미만 문항 선정</li><li>자유응답으로 오개념 확인</li><li>AI와 재지도 수업안 작성</li><li>유사 문항 5개로 사후 평가</li><li>같은 학생 기준 사전·사후 비교</li></ol>
+      <div class="spacer"></div>
+      <a href="files/data/lab1_answer_cleaned.csv" download="정답_실습1_정제완료.csv">예시 데이터 받기</a>
+    </div>
+    <div class="card proj">
+      <span class="tag o">C · 고등학교</span>
+      <h3>학기 추이로 학업 지원이 필요한 학생을 일찍 찾기</h3>
+      <ol><li>시험·출결·과제 자료 결합과 가명화</li><li>변화량 계산</li><li>교사가 정한 기준으로 상담 우선순위</li><li>학생별 상담 준비 메모</li><li>상담 후 지원 계획 기록</li></ol>
+      <div class="spacer"></div>
+      <a href="files/data/projectC_high_trend.csv" download="프로젝트C_고2_학기추이.csv">예시 데이터 받기</a>
+    </div>
+  </div>
+</section>
+
+<section id="ethics">
+  <h2>사용 도구와 유의사항</h2>
+  <p class="sec-desc"><b>AI 도구:</b> ChatGPT · Claude · Gemini 중 파일 첨부가 되고 <b>소속 학교·교육청에서 허용한 도구</b> · <b>검산:</b> 엑셀 또는 구글 스프레드시트</p>
+  <div class="grid" style="margin-bottom:24px;">
+    <div class="card"><span class="tag">개인정보</span><h3>이름은 빼고 ID만</h3><p>이름·연락처·주소·생년월일을 지우고 가명 ID로 바꿉니다. 대응표는 내 컴퓨터에만 둡니다.</p></div>
+    <div class="card"><span class="tag">데이터 편향</span><h3>숫자가 낙인이 되지 않게</h3><p>성별·가정환경 같은 열로 학생을 묶어 결론 내리지 않고, 작은 집단의 결과를 일반화하지 않습니다.</p></div>
+    <div class="card"><span class="tag o">AI 오류</span><h3>최종 판단은 교사가</h3><p>계산이 틀리거나 근거 없는 인과를 말할 수 있습니다. 학생·학부모에게 나가는 결과는 교사가 확인합니다.</p></div>
+  </div>
+  <h3 style="color:var(--navy); margin:0 0 12px;">업로드 전 5초 점검</h3>
+  <ol class="check">
+    <li>이름이 남아 있나?</li>
+    <li>꼭 필요한 열만 넣었나?</li>
+    <li>허용된 도구인가?</li>
+    <li>결과를 누구와 공유하나?</li>
+    <li>다 쓴 파일은 지웠나?</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>AI를 활용한 교육 데이터 분석 · 교사 특강 자료실</b></p>
+    <p>실습 데이터는 모두 연수용으로 만든 가상의 가명 데이터입니다. 세부 기준은 소속 학교·교육청 지침을 따르세요.</p>
+    <p>문의: [강사 연락처]</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.prompt .copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var text = btn.closest('.prompt').querySelector('pre').innerText;
+    var done = function () { btn.textContent = '복사됨'; btn.classList.add('done'); setTimeout(function () { btn.textContent = '복사'; btn.classList.remove('done'); }, 1500); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+    } else { fallback(text); done(); }
+  });
+});
+function fallback(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
